@@ -1,12 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>three.js | Template</title>
+        <title>three.js | Kalimba</title>
         <link rel="stylesheet" href="css/reset.css" />
         <link rel="stylesheet" href="css/main.css" />
-        <script src="js/main.js" type="module" defer></script>
+        
+        <!-- Importmap pour résoudre proprement Three.js et ses addons -->
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+                    "howler": "https://cdn.jsdelivr.net/npm/howler@2.2.4/+esm"
+                }
+            }
+        </script>
+        <script src="js/main.js" type="module"></script>
     </head>
     <body class="page">
         <div class="loader">
@@ -24,11 +35,10 @@
             <main class="page__content">
                 <div class="contenu__musique">
                     <h1 class="titre__instru">Kalimba</h1>
-                    <img class="image__tuto" src="assets/image/tuto_kalimba.svg" alt="Pour jouer du kalimba, appuyez sur les touches A, Z, E, R, U, I, O, P.">
-                    <p></p>
+                    <img class="image__tuto" src="assets/image/tuto_kalimba.svg" alt="Pour jouer du kalimba, appuyez sur les touches A, Z, E, R, U, I, O, P." />
                 </div>
-                <div class="canvas__wrapper | js-canvas-wrapper">
-                    <canvas class="canvas | js-canvas-3d"></canvas>
+                <div class="canvas__wrapper js-canvas-wrapper">
+                    <canvas class="canvas js-canvas-3d"></canvas>
                 </div>
             </main>
         </div>
