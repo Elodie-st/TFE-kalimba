@@ -1,0 +1,120 @@
+*
+{
+    margin: 0;
+    padding: 0;
+}
+html,
+body
+{
+    overflow: hidden;
+    background: transparent;
+
+}
+
+.canvas__wrapper {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.canvas {
+    width: 100% !important;
+    z-index: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    outline: none;
+}
+.contenu__musique{
+    position: relative;
+
+
+    z-index: 2;
+}
+.titre__instru{
+    display: flex;
+    justify-content: center;
+    font-size: 47px;
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 800;
+    margin: 0px 0px 71px 0px; 
+    text-align: center;
+    background: #FFFAFA;
+    color: #53C07B;
+    padding: 47px 14px 14px 14px;
+    border-radius: 0px 0px 10px 10px;
+}
+.image__tuto{
+    display: flex;
+    justify-content: center;
+    left: 10px;
+    top: 100vw;
+}
+
+
+
+.syne{
+    font-family: "Syne", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+  }
+.archivo-black-regular {
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+/*chargement*/
+.loader{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: darksalmon;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+    transition: opacity 1s ease-out, visibility 1s ease-out;
+}
+.lettre {
+    color: rgb(138, 105, 94);
+    font-size: 80px;
+    margin-bottom: 150px;
+    animation: flash 1.2s linear infinite;
+}
+@keyframes flash {
+    0%{
+        color: brown;
+        text-shadow: 0 0 7px brown;
+    }
+    90%{
+        color: rgb(138, 105, 94);
+        text-shadow: none;
+    }
+    100%{
+        color: brown;
+        text-shadow: 0 0 7px brown;
+    }
+}
+.lettre:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.lettre:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.lettre:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.loader.fondu-out {
+    opacity: 0;
+    visibility: hidden;
+}
