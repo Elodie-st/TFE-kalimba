@@ -1,7 +1,7 @@
 
-import * as THREE from "https://unpkg.com/three@latest/build/three.module.js";
-import { GLTFLoader } from 'https://esm.sh/three/addons/loaders/GLTFLoader.js';
-import { Howl } from 'https://cdn.jsdelivr.net/npm/howler@2.2.4/+esm';
+import * as THREE from "https://esm.sh/three@0.160.0";
+import { GLTFLoader } from "https://esm.sh/three@0.160.0/addons/loaders/GLTFLoader.js";
+import { Howl } from "https://esm.sh/howler@2.2.4";
 
 
 //bard de chargement 
@@ -17,14 +17,16 @@ window.addEventListener('load' , () => {
 
 const touches = [];
 const sounds = [
-    {url: 'assets/son/Kalimba_Ad.wav', key: 'a' , barretteName: 'note7'},
-    {url: 'assets/son/Kalimba_Dd.wav', key: 'z', barretteName: 'note5'},
-    {url: 'assets/son/Kalimba_B.wav', key: 'e', barretteName: 'note3'},
-    {url: 'assets/son/Kalimba_C.wav', key: 'r', barretteName: 'note1'},
-    {url: 'assets/son/Kalimba_Gd.wav', key: 'u', barretteName: 'note'},
-    {url: 'assets/son/Kalimba_F.wav', key: 'i', barretteName: 'note2'},
-    {url: 'assets/son/Kalimba_Dd_3.wav', key: 'o', barretteName: 'note4'},
-    {url: 'assets/son/Kalimba_D_3.wav', key: 'p', barretteName: 'note6'},
+    {url: 'assets/son/Mi_5.wav', key: 'a' , barretteName: 'note11', animationName: 'Cube.003Action.008'},
+    {url: 'assets/son/Do_5.wav', key: 'z' , barretteName: 'note9', animationName: 'Cube.003Action.007'},
+    {url: 'assets/son/La_4.wav', key: 'e' , barretteName: 'note7', animationName: 'Cube.006Action'},
+    {url: 'assets/son/Fa_4.wav', key: 'r', barretteName: 'note5', animationName: 'Cube.005Action'},
+    {url: 'assets/son/Re_4.wav', key: 't', barretteName: 'note3', animationName: 'Cube.004Action'},
+    {url: 'assets/son/Do_4.wav', key: 'y', barretteName: 'note1', animationName: 'Cube.003Action'},
+    {url: 'assets/son/Mi_4.wav', key: 'u', barretteName: 'note2', animationName: 'Cube.002Action'},
+    {url: 'assets/son/Sol_4.wav', key: 'i', barretteName: 'note4', animationName: 'Cube.007Action'},
+    {url: 'assets/son/Si_4.wav', key: 'o', barretteName: 'note6', animationName: 'note6Action'},
+    {url: 'assets/son/Re_5.wav', key: 'p', barretteName: 'note8', animationName: 'Cube.003Action.002'},
 ]
 
 // Le barretName doit correspondre au nom de ta barrette exportée dans Blender.
@@ -42,6 +44,8 @@ sounds.forEach((sound, index) => {
         if (event.repeat) return;
         if (event.key === sound.key) {
             touches[index].play();
+            //ecoute l'animatiion et le son
+            myViewer.playAnimation(sound.animationName);
             console.log('click');
         }
     })
@@ -58,47 +62,25 @@ const settings = {
 const threejsOptions = {
     canvas: settings.canvas,
 };
+
 //// VIEWER CLASS
 
 class Viewer {
     constructor(options) {
         this.canvas = options.canvas;
-
+        this.clock = new THREE.Clock();//pour animer fludement
         this.setRenderer(options);
     }
+
     populate() {
         // Tout les éléments à ajouter dans la scene 
-
-        //cube
-        // const geometry = new THREE.BoxGeometry(1, 1, 1);
-        // const material = new THREE.MeshBasicMaterial({
-        //     color: "slateblue",
-        // });
-        // const mesh = new THREE.Mesh(geometry, material);
-        // this.scene.add(mesh);
-        //kaliba
-        //const lumiere = new THREE.AmbientLight(0xfcf7e8, 0.5) ;
-        //this.scene.add(lumiere);
-
-        //const lumiere2 = new THREE.DirectionalLight(0xfcf7e8, 2);
-        //lumiere2.position.set (3 , 3, 3);
-        //lumiere2.castShadow = true;
-        //this.scene.add(lumiere2);
         this.scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 
         
-
         const lamp = new THREE.PointLight(0xffeecc, 100);
         lamp.position.set(-6, 10, 1);
         lamp.castShadow = true;
         this.scene.add(lamp);
-
-        // const accent = new THREE.SpotLight(0xff9000, 0.8, 30, Math.PI / 6, 0.2,2);
-        // accent.position.set(5,4,3);
-        // this.scene.add(accent);
-        // this.scene.add(accent.target);
-
-        //la matier de metale
 
 
 
@@ -115,18 +97,21 @@ class Viewer {
                     child.receiveShadow = true;
                 }
             });
-
-            this.scene.add(this.kaliba)
             
+            //animation
+            this.scene.add(this.kaliba);
+            this.mix = new THREE.AnimationMixer (this.kaliba);
+            this.clips = gltf.animations;
+
+            console.table(this.clips);
+
+            this.animate();
 
             //console.log(this.scene);
+            // Demander un rendu
             this.render();
         })
 
-        //console.log(this.scene);
-
-        // Demander un rendu
-        //this.render();
     }
 
     removeGizmo() {
@@ -144,6 +129,28 @@ class Viewer {
 
     render(scene = this.scene, camera = this.camera) {
         this.renderer.render(scene, camera);
+    }
+    //animation jouer
+    playAnimation(name) {
+        if (!this.mix) { return; }
+    
+        // Cherche le nom exacte
+        const clip =
+            THREE.AnimationClip.findByName(this.clips, name) ||
+            this.clips.find((c) => c.name.includes(name));
+    
+        if (!clip) { return; }
+    
+        const action = this.mix.clipAction(clip);
+        action.setLoop(THREE.LoopOnce);
+        action.clampWhenFinished = true;
+        action.reset().play();
+    }
+    
+    animate() {
+        requestAnimationFrame(() => this.animate());
+        if (this.mix) this.mix.update(this.clock.getDelta());
+        this.render();
     }
 
     setRenderer(options = {}) {
