@@ -67,7 +67,8 @@ table {
 /* Safari - solving issue when using user-select:none on the <body> text input doesn't working */
 input,
 textarea {
-    -webkit-user-select: auto;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 input::-webkit-search-cancel-button {
@@ -109,8 +110,10 @@ meter {
     -moz-user-modify: read-write;
     -webkit-user-modify: read-write;
     overflow-wrap: break-word;
-    -webkit-line-break: after-white-space;
-    -webkit-user-select: auto;
+    -webkit-line-break: auto;
+    line-break: auto;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 /* apply back the draggable feature - exist only in Chromium and Safari */
