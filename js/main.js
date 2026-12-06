@@ -17,6 +17,9 @@ window.addEventListener('load' , () => {
 
 const touches = [];
 const sounds = [
+    {url: 'assets/son/Re_6.wav', key: 'q', barretteName: 'note17', animationName: 'Cube.003Action.011'},
+    {url: 'assets/son/Si_5.wav', key: 's', barretteName: 'note15', animationName: 'Cube.003Action.010'},
+    {url: 'assets/son/Sol_5.wav', key: 'd', barretteName: 'note13', animationName: 'Cube.003Action.009'},
     {url: 'assets/son/Mi_5.wav', key: 'a' , barretteName: 'note11', animationName: 'Cube.003Action.008'},
     {url: 'assets/son/Do_5.wav', key: 'z' , barretteName: 'note9', animationName: 'Cube.003Action.007'},
     {url: 'assets/son/La_4.wav', key: 'e' , barretteName: 'note7', animationName: 'Cube.006Action'},
@@ -27,6 +30,10 @@ const sounds = [
     {url: 'assets/son/Sol_4.wav', key: 'i', barretteName: 'note4', animationName: 'Cube.007Action'},
     {url: 'assets/son/Si_4.wav', key: 'o', barretteName: 'note6', animationName: 'note6Action'},
     {url: 'assets/son/Re_5.wav', key: 'p', barretteName: 'note8', animationName: 'Cube.003Action.002'},
+    {url: 'assets/son/Fa_5.wav', key: 'j', barretteName: 'note10', animationName: 'Cube.003Action.004'},
+    {url: 'assets/son/La_5.wav', key: 'k', barretteName: 'note12', animationName: 'Cube.003Action.003'},
+    {url: 'assets/son/Do_6.wav', key: 'l', barretteName: 'note14', animationName: 'Cube.003Action.005'},
+    {url: 'assets/son/Mi_6.wav', key: 'm', barretteName: 'note16', animationName: 'Cube.003Action.012'},
 ]
 
 // Le barretName doit correspondre au nom de ta barrette exportée dans Blender.
@@ -63,12 +70,25 @@ const threejsOptions = {
     canvas: settings.canvas,
 };
 
+
 //// VIEWER CLASS
 
 class Viewer {
     constructor(options) {
         this.canvas = options.canvas;
         this.clock = new THREE.Clock();//pour animer fludement
+        
+        this.rotationKaliba = { x: 0, y: 0 }; //memorise la position de base , utile ?
+        
+        window.addEventListener("mousemove", (event) => {
+            this.suiviSouris(event); 
+        }); //ecouter la souri pour l'animation
+
+        window.addEventListener("mouseout", () => {
+            this.rotationKaliba.x = 0; //refaire venir a sa potiton initioale
+            this.rotationKaliba.y = 0;
+        });
+
         this.setRenderer(options);
     }
 
@@ -100,7 +120,7 @@ class Viewer {
             
             //animation
             this.scene.add(this.kaliba);
-            this.mix = new THREE.AnimationMixer (this.kaliba);
+            this.animTouche = new THREE.AnimationMixer (this.kaliba);
             this.clips = gltf.animations;
 
             console.table(this.clips);
@@ -126,13 +146,20 @@ class Viewer {
         this.scene.add(this.gizmo);
         this.render();
     }
+    suiviSouris( event ){
+        const x = ( event.clientX / window.innerWidth )* 2 - 1 ;
+        const y = -( event.clientY / window.innerHeight )* 2 + 1 ;
+
+        this.rotationKaliba.x = x * 0.2;
+        this.rotationKaliba.y = y * 0.2;
+    }
 
     render(scene = this.scene, camera = this.camera) {
         this.renderer.render(scene, camera);
     }
     //animation jouer
     playAnimation(name) {
-        if (!this.mix) { return; }
+        if (!this.animTouche) { return; }
     
         // Cherche le nom exacte
         const clip =
@@ -141,7 +168,7 @@ class Viewer {
     
         if (!clip) { return; }
     
-        const action = this.mix.clipAction(clip);
+        const action = this.animTouche.clipAction(clip);
         action.setLoop(THREE.LoopOnce);
         action.clampWhenFinished = true;
         action.reset().play();
@@ -149,7 +176,13 @@ class Viewer {
     
     animate() {
         requestAnimationFrame(() => this.animate());
-        if (this.mix) this.mix.update(this.clock.getDelta());
+
+        if(this.kaliba) {
+            this.kaliba.rotation.y += (this.rotationKaliba.y - this.kaliba.rotation.y) * 0.05;
+            this.kaliba.rotation.x += (this.rotationKaliba.x - this.kaliba.rotation.x) * 0.05;
+        }
+
+        if (this.animTouche) this.animTouche.update(this.clock.getDelta()); // animer les langette 
         this.render();
     }
 
