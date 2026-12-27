@@ -1,0 +1,91 @@
+@use '../utils/variable' as *;
+
+//media quueri
+@mixin tablet { 
+    @media  only screen and ( min-width : 600px ) { 
+      @content ; 
+    } 
+} 
+@mixin desktop { 
+    @media  only screen and ( min-width : 1000px ) { 
+      @content ; 
+    } 
+}
+
+//container pour addapter le margine du contenu
+
+@mixin container {
+    width: 100%;
+    padding: 0px $size-1medium-pc 0px $size-1medium-pc
+}
+
+//displey fex, mettre les $ et les definir aux desu dans le ()
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0){
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+    gap: $gap;
+}
+
+@mixin flex-center {
+    @include flex($justify: centre, $align: centre )
+}
+
+//titre , font, gras, hauteur de ligne , couleur
+@mixin titre{
+    font-family: $font-titre;
+    font-weight: 400;
+    line-height: 1;
+    color: $c-noir;
+}
+
+//text , font, gras, hauteur de ligne , couleur
+@mixin texte{
+    font-family: $font-texte;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $c-noir;
+}
+
+//petitTexte
+
+@mixin texteLight{
+    font-family: $font-texte;
+    font-weight: 300;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: $c-noir;
+}
+
+@mixin btn(){
+    @include flex($justify: centre, $align: center, $gap: 14px);
+    @include texte; //a voir si ca convien sinon ()
+    width: fit-content;
+    border: 0;
+    border-radius: 100px;
+    background-color: $c-noir;
+    color: $c-wite;
+    text-decoration: none;
+    border: $c-noir solid 2px;
+    padding: $size-xxs-pc $size-xs-pc;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover { 
+        transform: translateX(4px);
+        background: rgba($c-noir, 0.8);
+        border: $c-wite solid 2px;
+    }
+}
+@mixin carte( $border: rgba($c-noir, 0.15)) {
+    border-radius: 28px;
+    border: 1px solid $border;
+}
+
+@mixin boite{
+    @include flex-center;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+}

@@ -10,34 +10,35 @@ const loader = document.querySelector('.loader');
 window.addEventListener('load' , () => {
      setTimeout(() => { 
          loader.classList.add('fondu-out');
-     }, 9000);
+     }, 3000);
  });
 
 
 
 const touches = [];
 const sounds = [
-    {url: 'assets/son/Re_6.wav', key: 'q', barretteName: 'note17', animationName: 'Cube.003Action.011'},
-    {url: 'assets/son/Si_5.wav', key: 's', barretteName: 'note15', animationName: 'Cube.003Action.010'},
-    {url: 'assets/son/Sol_5.wav', key: 'd', barretteName: 'note13', animationName: 'Cube.003Action.009'},
-    {url: 'assets/son/Mi_5.wav', key: 'a' , barretteName: 'note11', animationName: 'Cube.003Action.008'},
-    {url: 'assets/son/Do_5.wav', key: 'z' , barretteName: 'note9', animationName: 'Cube.003Action.007'},
-    {url: 'assets/son/La_4.wav', key: 'e' , barretteName: 'note7', animationName: 'Cube.006Action'},
-    {url: 'assets/son/Fa_4.wav', key: 'r', barretteName: 'note5', animationName: 'Cube.005Action'},
-    {url: 'assets/son/Re_4.wav', key: 't', barretteName: 'note3', animationName: 'Cube.004Action'},
-    {url: 'assets/son/Do_4.wav', key: 'y', barretteName: 'note1', animationName: 'Cube.003Action'},
-    {url: 'assets/son/Mi_4.wav', key: 'u', barretteName: 'note2', animationName: 'Cube.002Action'},
-    {url: 'assets/son/Sol_4.wav', key: 'i', barretteName: 'note4', animationName: 'Cube.007Action'},
-    {url: 'assets/son/Si_4.wav', key: 'o', barretteName: 'note6', animationName: 'note6Action'},
-    {url: 'assets/son/Re_5.wav', key: 'p', barretteName: 'note8', animationName: 'Cube.003Action.002'},
-    {url: 'assets/son/Fa_5.wav', key: 'j', barretteName: 'note10', animationName: 'Cube.003Action.004'},
-    {url: 'assets/son/La_5.wav', key: 'k', barretteName: 'note12', animationName: 'Cube.003Action.003'},
-    {url: 'assets/son/Do_6.wav', key: 'l', barretteName: 'note14', animationName: 'Cube.003Action.005'},
-    {url: 'assets/son/Mi_6.wav', key: 'm', barretteName: 'note16', animationName: 'Cube.003Action.012'},
+    {url: 'assets/son/Re_6.wav', key: 'q', note:'Re', barretteName: 'note17', animationName: 'Cube.003Action.011'},
+    {url: 'assets/son/Si_5.wav', key: 's', note:'Si', barretteName: 'note15', animationName: 'Cube.003Action.010'},
+    {url: 'assets/son/Sol_5.wav', key: 'd', note:'Sol', barretteName: 'note13', animationName: 'Cube.003Action.009'},
+    {url: 'assets/son/Mi_5.wav', key: 'a' , note:'Mi', barretteName: 'note11', animationName: 'Cube.003Action.008'},
+    {url: 'assets/son/Do_5.wav', key: 'z' , note:'Do', barretteName: 'note9', animationName: 'Cube.003Action.007'},
+    {url: 'assets/son/La_4.wav', key: 'e' , note:'La', barretteName: 'note7', animationName: 'Cube.006Action'},
+    {url: 'assets/son/Fa_4.wav', key: 'r', note:'Fa',  barretteName: 'note5', animationName: 'Cube.005Action'},
+    {url: 'assets/son/Re_4.wav', key: 't', note:'Re', barretteName: 'note3', animationName: 'Cube.004Action'},
+    {url: 'assets/son/Do_4.wav', key: 'y', note:'Do', barretteName: 'note1', animationName: 'Cube.003Action'},
+    {url: 'assets/son/Mi_4.wav', key: 'u', note:'Mi', barretteName: 'note2', animationName: 'Cube.002Action'},
+    {url: 'assets/son/Sol_4.wav', key: 'i', note:'Sol', barretteName: 'note4', animationName: 'Cube.007Action'},
+    {url: 'assets/son/Si_4.wav', key: 'o', note:'Si', barretteName: 'note6', animationName: 'note6Action'},
+    {url: 'assets/son/Re_5.wav', key: 'p', note:'Re', barretteName: 'note8', animationName: 'Cube.003Action.002'},
+    {url: 'assets/son/Fa_5.wav', key: 'j', note:'Fa', barretteName: 'note10', animationName: 'Cube.003Action.004'},
+    {url: 'assets/son/La_5.wav', key: 'k', note:'La', barretteName: 'note12', animationName: 'Cube.003Action.003'},
+    {url: 'assets/son/Do_6.wav', key: 'l', note:'Do', barretteName: 'note14', animationName: 'Cube.003Action.005'},
+    {url: 'assets/son/Mi_6.wav', key: 'm', note:'Mi', barretteName: 'note16', animationName: 'Cube.003Action.012'},
 ]
-
 // Le barretName doit correspondre au nom de ta barrette exportée dans Blender.
 // Quand tu auras exporté tout ça, au moment de jouer le son (l32), tu joue aussi l'animation de la barrette
+
+const zoneNote = document.getElementById('affichageNote'); // affichage des nom de note
 
 //https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js
 //SON
@@ -53,6 +54,12 @@ sounds.forEach((sound, index) => {
             touches[index].play();
             //ecoute l'animatiion et le son
             myViewer.playAnimation(sound.animationName);
+            //affiche le nom de la note
+            zoneNote.textContent = sound.note; //on vas recherche dans le tablaux note
+            zoneNote.classList.remove('active');//retiirer la'animation qui se jou pour jouer un autre clik
+            void zoneNote.offsetWidth; // animer toute les note 
+            zoneNote.classList.add('active');//ajoute la nouvelle animation a la note suivente 
+
             console.log('click');
         }
     })

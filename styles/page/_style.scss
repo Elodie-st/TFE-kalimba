@@ -1,16 +1,21 @@
+@use '../utils/variable' as *;
+@use '../utils/mixin' as *;
+
 *
 {
     margin: 0;
     padding: 0;
 }
-html,
-body
+
+.page
 {
     overflow: hidden;
     background: transparent;
 
 }
-
+.contenu__musique{
+   @include container;
+}
 .canvas__wrapper {
     display: block;
     width: 100vw;
@@ -31,8 +36,6 @@ body
 }
 .contenu__musique{
     position: relative;
-
-
     z-index: 2;
 }
 .titre__instru{
@@ -40,13 +43,14 @@ body
     justify-content: center;
     margin: 0px 0px 71px 0px; 
     text-align: center;
+    position: relative;
     .nom_instru{
         display: inline-block;
         font-size: 47px;
         font-family: "Archivo Black", sans-serif;
         font-weight: 800;
         background: #FFFAFA;
-        color: #53C07B;
+        color: #020540;
         padding: 32px 71px 32px 71px;
         border-radius: 0px 0px 10px 10px;
     }
@@ -58,19 +62,48 @@ body
     top: 100vw;
 }
 
-
-
-.syne{
-    font-family: "Syne", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-  }
-.archivo-black-regular {
-    font-family: "Archivo Black", sans-serif;
-    font-weight: 400;
-    font-style: normal;
+.contenu__btn{
+    position: absolute;
+    left: $size-1medium-pc;
+    top: $size-xl-pc;
+    background: $c-wite;
+    width: $size-sousTitre-pc;
+    height: $size-sousTitre-pc;
+    border-radius: $size-xxs-pc;
+    //padding: 4px;
+    @include flex($justify: center, $align: center);
+    .contenu__icon{
+        width: $size-xl-pc;
+        height: $size-xl-pc;
+    }
 }
+.contenu__note{
+    position: fixed;
+    top: 30%;
+    left: 35%;
+    z-index: 2;
+    color: $c-wite;
+    font-size: $size-m-pc;   
+}
+.active {
+    animation: animSmooth 3s ease-out forwards; 
+ }
+@keyframes animSmooth {
+    0%{
+        opacity: 0;
+        transform: translateY(10px) scale(0.5);
+    }
+    50%{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100%{
+        opacity: 0;
+        transform: translateY(-10px) scale(1.5);
+    }
+}
+
+
 /*chargement*/
 .loader{
     position: fixed;

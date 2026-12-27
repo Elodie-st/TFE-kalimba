@@ -1,0 +1,245 @@
+@use '../utils/variable' as *;
+@use '../utils/mixin' as *;
+
+*
+{
+  margin: 0;
+  padding: 0;
+}
+html,
+.homePage
+{
+  font-size: $size-text-pc;
+  background-color: $c-wite;
+  min-height: 100vh;
+  color: $c-noir;
+  display: flex;
+  flex-direction: column;
+  //overflow: hidden;
+  @include texte;
+}
+img{
+  display: block;
+  width: 50%;
+}
+a{
+  color: $c-wite;
+}
+
+.titre__style {
+  @include titre;
+  font-size: $size-3medium-pc;
+  &--head {font-size: $size-l-pc;}
+  &--foot {font-size: $size-s-pc;}
+}
+.surTitre__style{
+  @include texte;
+  font-size: $size-s-pc;
+  font-weight: 300;
+}
+.sousTitre__style {
+  @include titre;
+}
+.btn__style {
+  @include btn;
+}
+
+//contziner
+.container{
+  @include container;
+}
+
+//hedear
+
+.homePage {
+  &__head{
+    background-color: $c-foncer;
+  }
+  &__titre{
+    padding: $size-text-pc 0;
+    border-bottom: $c-noir solid 1px;
+  }
+}
+
+//section explication
+.explaine{
+  background-color: $c-foncer;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: $size-xxl-pc;
+  padding-top:$size-m-pc;
+  padding-bottom:$size-l-pc;
+  &__contenu{
+    @include flex($direction: column, $justify: center, $align: flex-start);
+  }
+  &__visuel{
+    position: relative;
+    background-image: url('../assets/image/image_kalimba.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    //inset: 0;
+    width: 100%;
+    height: 100%;
+    margin:$size-m-pc 0px $size-l-pc 0px;
+    padding: $size-text-pc;
+    border-radius: $size-text-pc;
+    .explaine__numInstru,
+    .explaine__categori{
+      position: absolute;
+      z-index: 1;
+    }
+    .explaine__numInstru{
+      top: $size-text-pc;
+      left: $size-text-pc;
+    }
+    .explaine__categori{
+      right: $size-text-pc;
+      bottom: $size-text-pc;
+      color: $c-foncer;
+    }
+  }
+
+  &__surTitre{
+    @include flex($align: center, $gap: 12px);
+    padding:$size-text-pc 0px $size-s-pc 0px;
+    //le point aventn le surtitre 
+    &::before{
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 10px;
+      background: $c-noir;
+    }
+  }
+  &__titre{
+    line-height: 0.8;
+    margin: $size-text-pc 0px;
+  }
+  &__texte{
+    padding: $size-text-pc 0px ;
+  }
+}
+.bandeaux{
+  background: $c-rose;
+  padding-top: $size-xs-pc;
+  padding-bottom: $size-xs-pc;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  &__conteneur {
+    @include flex($justify: space-between, $align: center, $gap: 40px);
+    //flex-direction: column;
+    //align-items: flex-start;
+  }
+  //le son
+  &__son {
+    grid-column: 1;
+    @include flex($align: center, $gap: $size-xs-pc);
+  }
+  &__icon{
+    width: $size-xxl-pc;
+    height: $size-xxl-pc;
+  }
+  //clavier
+  &__texte {
+    @include flex($direction: column, $justify: center, $align: flex-start, $gap: 4px);
+  }
+  &__clav {
+    @include flex($justify: flex-end, $align: center, $gap: 14px);
+  }
+  //bouton slider 
+  &__btnClav{
+    grid-column: 2;
+    @include flex($justify: center, $align: center);
+    padding: 4px;
+    border: 1px solid $c-noir;
+    border-radius: 30px;
+    background: $c-wite;
+  }
+  &__slider{
+    padding: 4px 14px;
+    border: 0;
+    border-radius: 30px;
+    color: $c-noir;
+    cursor: pointer;
+    &--actif{
+      background: $c-noir;
+      color: $c-wite;
+    }
+  }
+}
+
+//option de l'instrument
+
+.choix {
+  padding-top: $size-l-pc;
+  padding-bottom: $size-text-pc;
+  &__liste{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  &__sousTitre{
+    font-size: $size-l-pc;
+    margin-bottom: $size-m-pc;
+  }
+  //pour les autre future carte 
+  &__carte {
+    @include carte;
+    @include flex($direction: column, $justify: space-between, $gap: $size-l-pc);
+    padding: $size-m-pc;
+    background: $c-wite;
+
+    //carte active 
+    &--actif {
+      background: $c-rose;
+      .choix__num {
+        background: $c-foncer;
+      }
+      .choix__btn {
+        @include btn;
+      }
+    }
+  }
+  &__head {
+    @include flex($align: center, $gap: 16px);
+  }
+  &__num {
+    @include boite;
+    background: $c-rose;
+    width: $size-xxl-pc;
+    height: $size-xxl-pc;
+    border-radius: 4px;
+    @include flex($justify: center, $align: center,);
+    @include titre;
+  }
+  &__description{
+    @include flex($direction: column, $justify: center, $align: flex-start, $gap: 4px);
+  }
+  &__jouez {
+    @include flex(row, space-between, center, 8px);
+  }
+  &__decrit{
+    @include texte;
+    font-size: $size-s-pc;
+    font-weight: 300;
+  }
+  &__btn {
+    border: $c-wite;
+    background: $c-gris;
+    transition: transform;
+    &:hover { transform: none;
+      border: $c-wite;
+      background: $c-gris;}
+  }
+}
+
+//footer
+.foot{
+  @include flex ($justify: space-between, $align: center,);
+  padding-top:$size-s-pc;
+  padding-bottom: $size-s-pc;
+  border-top: $c-noir solid 1px;
+}

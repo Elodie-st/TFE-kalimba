@@ -4,11 +4,15 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>three.js | Template</title>
-        <link rel="stylesheet" href="css/reset.css" />
-        <link rel="stylesheet" href="css/main.css" />
-        <script src="js/main.js" type="module" defer></script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    
+        <link rel="stylesheet" href="styles/main.css" />
+        <script src="js/home.js" type="module" defer></script>
     </head>
-    <body class="page">
+    <body class="homePage">
         
         <div class="loader">
             <span class="lettre">O</span>
@@ -21,17 +25,98 @@
             <span class="lettre">i</span>
             <span class="lettre">c</span>
         </div>
-        <div class="page__wrapper">
-            <main class="page__content">
-                <div class="contenu__musique">
-                    <h1 class="titre__instru"><span class="nom_instru">Kalimba</span></h1>
-                   <!--  <img class="image__tuto" src="assets/image/tuto_kalimba.svg" alt="Pour jouer du kalimba, appuyez sur les touches A, Z, E, R, U, I, O, P.">-->
-                    <p></p>
+
+        <header class="homePage__head">
+            <div class="container">
+                <section class="homePage__titre">
+                    <h1 class="titre__style titre__style--head">OmniMusic</h1>
+                </section>              
+            </div>
+        </header>
+
+        <main class="homePage__corp">
+            <section class="explaine container">
+                <div class="explaine__contenu">
+                    <p class="explaine__surTitre surTitre__style">Joue d'un instrument depuis ton navigateur</p>
+                    <h1 class="explaine__titre titre__style">À toi de jouer.</h1>
+                    <p class="explaine__texte">Découvre des instruments et joue avec les touches de ton clavier. Quelques notes suffisent pour inventer ta première mélodie.</p>
+                    <a class="explaine__btn btn__style" href="instrument.html">Jouer du kalimba</a>
                 </div>
-                <div class="canvas__wrapper | js-canvas-wrapper">
-                    <canvas class="canvas | js-canvas-3d"></canvas>
+                <div class="explaine__visuel">
+                    <p class="explaine__numInstru">01/ kalimba</p>
+                    <!--<img src="assets/image/image_kalimba.png" alt="">-->
+                    <p class="explaine__categori">Instrumennt à lamees</p>
                 </div>
-            </main>
-        </div>
+            </section>
+            <section class="bandeaux container">
+                <div class="bandeaux__son">
+                    <img class="bandeaux__icon" src="assets/image/icon_volum.svg" alt="">
+                    <div class="bandeaux__texte">
+                        <h2 class="bandeaux__sousTitre sousTitre__style">Monte un peu le son</h2>
+                        <p class="bandeaux__info surTitre__style">Ajuste le volume de ton appareil avant de jouer.</p>
+                    </div>
+
+                </div>
+                <div class="bandeaux__clav">
+                    <div class="bandeaux__texteClav">
+                        <p class="bandeaux__info">Clavier</p>
+                    </div>
+                    <div class="bandeaux__btnClav">
+                        <button class="bandeaux__slider bandeaux__slider--actif">AZERTY</button>
+                        <button class="bandeaux__slider">QWERTY</button>
+                    </div>
+                </div>
+            </section>
+            <section class="choix container">
+                <h2 class="choix__sousTitre sousTitre__style">Choisis ton instrument</h2>
+                <div class="choix__liste">
+                    <div class="choix__carte choix__carte--actif">
+                        <div class="choix__head">
+                            <p class="choix__num">01</p>
+                            <div class="choix__description">
+                                <h3 class="choix__titre sousTitre__style">Kalimba</h3>
+                                <p class="choix__info">Piano à pouces</p>                             
+                            </div>
+                        </div>
+                        <div class="choix__jouez">
+                            <p class="choix__decrit">Notes Cristallines</p>
+                            <a class="choix__btn btn__style" href="instrument.html">Jouer</a>
+                        </div>                 
+                    </div>
+                    <div class="choix__carte">
+                        <div class="choix__head">
+                            <p class="choix__num">02</p>
+                            <div class="choix__description">
+                                <h3 class="choix__titre sousTitre__style">Ocarina</h3>
+                                <p class="choix__info">Flute en céramique</p>                             
+                            </div>
+                        </div>
+                        <div class="choix__jouez">
+                            <p class="choix__decrit">Zelda dans l'âme</p>
+                            <a class="choix__btn btn__style" href="#">À venir</a>
+                        </div>                 
+                    </div>
+                    <div class="choix__carte">
+                        <div class="choix__head">
+                            <p class="choix__num">03</p>
+                            <div class="choix__description">
+                                <h3 class="choix__titre sousTitre__style">Handpan</h3>
+                                <p class="choix__info">Percussion en métal</p>                             
+                            </div>
+                        </div>
+                        <div class="choix__jouez">
+                            <p class="choix__decrit">Sons résonants</p>
+                            <a class="choix__btn btn__style" href="#">À venir</a>
+                        </div>                 
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="homePage__foot container">
+            <div class="foot">
+                <h1 class="titre__style titre__style--foot">OmniMusic</h1>
+                <p class="foot__copy">©Elodie somerlinck 2027</p>
+            </div>
+        </footer>
     </body>
 </html>
